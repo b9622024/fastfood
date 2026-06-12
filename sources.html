@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料來源說明｜速食營養速算</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .source-page { max-width: 860px; margin: 70px auto 100px; }
+    .source-page h1 { margin: 0 0 18px; font-size: clamp(42px, 7vw, 76px); letter-spacing: -.06em; }
+    .source-page > p { color: var(--muted); line-height: 1.8; }
+    .source-block { margin-top: 28px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .source-block h2 { margin-top: 0; }
+    .source-block li { margin: 12px 0; color: var(--muted); line-height: 1.7; }
+    .source-block a { color: var(--green); font-weight: 700; }
+    .back-link { display: inline-block; margin-top: 32px; color: var(--ink); font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand-mark" href="index.html"><span class="brand-icon">N</span><span>速食營養速算</span></a>
+      <div class="header-meta"><span class="verified-dot"></span>資料版本 2026.06</div>
+    </header>
+    <main class="source-page">
+      <p class="eyebrow">DATA & METHODOLOGY</p>
+      <h1>資料來源說明</h1>
+      <p>這個工具不把所有數字都說成同一種精準度。台灣各品牌公開欄位不一致，因此每個品項都標示資料狀態，讓使用者知道數字可以怎麼用。</p>
+
+      <section class="source-block">
+        <h2>台灣官方資料</h2>
+        <ul>
+          <li><a href="https://www.mcdonalds.com/tw/zh-tw/full-menu.html" target="_blank" rel="noreferrer">台灣麥當勞完整菜單與單品營養資訊</a>：已逐品項讀取官網的熱量、蛋白質、脂肪、碳水、糖與鈉資料。</li>
+          <li><a href="https://www.mcdonalds.com/tw/zh-tw/whats-hot/0527bbq_season_ft_hutong_mcdonalds.html" target="_blank" rel="noreferrer">台灣麥當勞「胡同監修・炭燒秘醬系列」官方頁</a>：胡同系列三款漢堡、捲捲薯條與胡同鷄塊沾醬均採用頁面公布的完整營養標示。</li>
+          <li><a href="https://www.mcdonalds.com/us/en-us/product/ketchup-packet.html" target="_blank" rel="noreferrer">McDonald's 美國官方番茄醬資料</a>、<a href="https://www.mcdonalds.com/us/en-us/product/sweet-n-sour-sauce.html" target="_blank" rel="noreferrer">糖醋醬資料</a>：台灣官網未獨立列出這兩款醬包完整六項數值，因此標示為品牌參考；各地配方與份量可能不同。</li>
+          <li><a href="https://www.kfcclub.com.tw/menu" target="_blank" rel="noreferrer">台灣肯德基菜單</a>、<a href="https://www.burgerking.com.tw/" target="_blank" rel="noreferrer">台灣漢堡王菜單</a>與<a href="https://www.mos.com.tw/menu/" target="_blank" rel="noreferrer">台灣摩斯漢堡菜單</a>：用於核對台灣販售品項與分類。</li>
+          <li>麥當勞官網說明其營養資訊為科學檢驗平均值，實品可能受配方、操作與天然食材影響，數值誤差範圍約 ±30%。</li>
+          <li>本次菜單核對日期：2026 年 6 月 12 日。期間限定、門市限定及售完品項可能隨時變動。</li>
+        </ul>
+      </section>
+
+      <section class="source-block">
+        <h2>品牌參考資料</h2>
+        <ul>
+          <li><a href="https://www.kfc.com/nutrition" target="_blank" rel="noreferrer">KFC Nutrition</a></li>
+          <li><a href="https://www.bk.com/nutrition-explorer" target="_blank" rel="noreferrer">Burger King Nutrition Explorer</a></li>
+          <li><a href="https://www.subway.com/en-us/menunutrition/nutrition" target="_blank" rel="noreferrer">SUBWAY Nutrition</a></li>
+          <li><a href="https://www.mos.jp/menu/pdf/nutrition.pdf" target="_blank" rel="noreferrer">MOS BURGER 營養成分表</a></li>
+          <li><a href="https://www.fatsecret.com/calories-nutrition/" target="_blank" rel="noreferrer">FatSecret 食物營養資料庫</a>與品牌公開的同配方品項，用於官方未完整公開的估算值。</li>
+        </ul>
+        <p>SUBWAY 客製計算會將尺寸、麵包、主料、起司、蔬菜、醬料與加料逐項相加。「品牌參考」與「資料庫估算」適合快速記錄；即使品名相同，台灣門市的配方、份量與原料仍可能不同。</p>
+      </section>
+
+      <section class="source-block">
+        <h2>計算方式</h2>
+        <ul>
+          <li>總量為各品項每份營養值乘以數量後相加。</li>
+          <li>三大營養素熱量比例依蛋白質 4 kcal/g、碳水化合物 4 kcal/g、脂肪 9 kcal/g 計算。</li>
+          <li>同款現調飲料若官方只公開單一杯型，中、大杯依該飲料每毫升濃度與常見供應容量等比例換算，並標示為「資料庫估算」。</li>
+          <li>每日參考值採 2,000 kcal、糖 50g、鈉 2,000mg，僅供一般成人快速比較。</li>
+        </ul>
+      </section>
+
+      <a class="back-link" href="index.html">← 回到營養計算器</a>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="由可樂吉健康研究所製作，快速計算台灣常見速食品牌餐點熱量、三大營養素、糖與鈉。">
+  <title>速食營養速算｜可樂吉健康研究所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand-mark" href="#" aria-label="速食營養速算首頁">
+        <span class="brand-icon">可</span>
+        <span class="brand-lockup">
+          <strong>速食營養速算</strong>
+          <small>可樂吉健康研究所製作</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="verified-dot"></span>
+        資料版本 2026.06
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">FAST FOOD, CLEAR NUMBERS</p>
+          <h1>這一餐，<br><span>吃進多少？</span></h1>
+        </div>
+        <div class="hero-copy">
+          <p>選好餐點，立即看見熱量、三大營養素比例，以及糖與鈉的攝取狀況。</p>
+          <div class="hero-badges">
+            <span>5 大品牌</span>
+            <span>即時計算</span>
+            <span>來源分級</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="brand-tabs" id="brandTabs" aria-label="選擇速食品牌"></nav>
+
+      <section class="calculator-grid">
+        <div class="order-panel">
+          <div class="section-heading">
+            <div>
+              <p class="step-label">STEP 01</p>
+              <h2>組合你的餐點</h2>
+            </div>
+            <button class="text-button" id="resetButton" type="button">全部重選</button>
+          </div>
+
+          <div class="selection-list" id="selectionList"></div>
+
+          <button class="add-button" id="addExtraButton" type="button">
+            <span>＋</span> 新增一個額外加點
+          </button>
+        </div>
+
+        <aside class="result-panel">
+          <div class="result-topline">
+            <div>
+              <p class="step-label light">YOUR MEAL</p>
+              <h2>本餐營養總覽</h2>
+            </div>
+            <span class="item-count" id="itemCount">0 個品項</span>
+          </div>
+
+          <div class="calorie-block">
+            <div>
+              <span class="calorie-number" id="calories">0</span>
+              <span class="calorie-unit">kcal</span>
+            </div>
+            <p id="calorieCaption">尚未選擇餐點</p>
+          </div>
+
+          <div class="macro-section">
+            <div class="donut-wrap">
+              <div class="macro-donut" id="macroDonut">
+                <div class="donut-center">
+                  <strong id="macroTotal">0g</strong>
+                  <span>三大營養素</span>
+                </div>
+              </div>
+            </div>
+            <div class="macro-legend">
+              <div class="macro-row protein">
+                <span class="legend-dot"></span>
+                <span>蛋白質</span>
+                <strong id="proteinValue">0g</strong>
+                <small id="proteinPercent">0%</small>
+              </div>
+              <div class="macro-row carbs">
+                <span class="legend-dot"></span>
+                <span>碳水</span>
+                <strong id="carbValue">0g</strong>
+                <small id="carbPercent">0%</small>
+              </div>
+              <div class="macro-row fat">
+                <span class="legend-dot"></span>
+                <span>脂肪</span>
+                <strong id="fatValue">0g</strong>
+                <small id="fatPercent">0%</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="limit-section">
+            <div class="limit-card">
+              <div class="limit-label">
+                <span>糖</span>
+                <strong id="sugarValue">0 g</strong>
+              </div>
+              <div class="progress-track"><span id="sugarBar"></span></div>
+              <p id="sugarCaption">每日參考上限 50g</p>
+            </div>
+            <div class="limit-card">
+              <div class="limit-label">
+                <span>鈉</span>
+                <strong id="sodiumValue">0 mg</strong>
+              </div>
+              <div class="progress-track"><span id="sodiumBar"></span></div>
+              <p id="sodiumCaption">每日參考上限 2,000mg</p>
+            </div>
+          </div>
+
+          <div class="meal-note" id="mealNote">
+            <span class="note-icon">i</span>
+            <p>選擇餐點後，這裡會顯示簡短的攝取提醒。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="details-section">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 02</p>
+            <h2>餐點明細與資料來源</h2>
+          </div>
+          <button class="source-help" id="sourceHelp" type="button">如何判讀來源？</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>餐點</th>
+                <th>熱量</th>
+                <th>蛋白質</th>
+                <th>脂肪</th>
+                <th>碳水</th>
+                <th>糖</th>
+                <th>鈉</th>
+                <th>資料狀態</th>
+              </tr>
+            </thead>
+            <tbody id="detailsBody">
+              <tr class="empty-row"><td colspan="8">選擇上方餐點後，明細會出現在這裡。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="data-notice">
+        <div class="notice-number">01</div>
+        <div>
+          <h3>數字透明，比看起來完整更重要</h3>
+          <p>菜單品項已於 2026 年 6 月核對品牌台灣官網。營養數字優先使用台灣官方每份資料；品牌參考與資料庫估算值可能因台灣配方、份量與門市操作而不同，不應用於醫療判斷。</p>
+        </div>
+        <a href="sources.html">查看資料說明 →</a>
+      </section>
+
+      <section class="creator-section">
+        <div class="creator-monogram">可</div>
+        <div class="creator-copy">
+          <p class="step-label light">CREATED BY</p>
+          <h2>可樂吉健康研究所</h2>
+          <p>把複雜的營養資訊，整理成每個人都能快速理解與使用的健康工具。追蹤我們，持續取得外食選擇、健康管理與實用營養知識。</p>
+        </div>
+        <div class="social-actions">
+          <a class="social-button facebook" href="https://www.facebook.com/couragewellnessinstitute" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 追蹤可樂吉健康研究所">
+            <span class="social-icon">f</span>
+            <span><small>健康文章與最新消息</small><strong>追蹤 Facebook</strong></span>
+            <b>↗</b>
+          </a>
+          <a class="social-button instagram" href="https://www.instagram.com/meko.hsu" target="_blank" rel="noopener noreferrer" aria-label="在 Instagram 追蹤 meko.hsu">
+            <span class="social-icon">◎</span>
+            <span><small>日常健康靈感</small><strong>追蹤 Instagram</strong></span>
+            <b>↗</b>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>可樂吉健康研究所</strong>
+        <p>本工具為飲食紀錄輔助，不代表醫療或營養師建議。</p>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.facebook.com/couragewellnessinstitute" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/meko.hsu" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <p>每日參考值：2,000 kcal、糖 50g、鈉 2,000mg。</p>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="sourceDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="關閉">×</button>
+    <p class="step-label">DATA GUIDE</p>
+    <h2>資料狀態怎麼看？</h2>
+    <div class="guide-item">
+      <span class="status verified">台灣官方</span>
+      <p>來自品牌台灣官網的單份營養標示，為本工具最高優先級。</p>
+    </div>
+    <div class="guide-item">
+      <span class="status reference">品牌參考</span>
+      <p>來自品牌其他市場官方營養表。品名相同，但台灣配方與份量仍可能不同。</p>
+    </div>
+    <div class="guide-item">
+      <span class="status database">資料庫估算</span>
+      <p>官方未完整公開時，採用 FatSecret、MyFitnessPal 等營養資料庫或同配方品項估算，適合快速記錄，不適合醫療用途。</p>
+    </div>
+    <p class="dialog-footnote">餐點會改版，數值也有天然與操作誤差；有嚴格飲食限制時，請以購買當下品牌提供的標示為準。</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
