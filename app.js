@@ -395,14 +395,6 @@ const sourceLabels = {
   database: "資料庫估算"
 };
 
-const addOnMainIds = {
-  mcd: ["mcd-200162", "mcd-200163"],
-  kfc: [],
-  bk: [],
-  subway: [],
-  mos: []
-};
-
 const mcdSauces = [
   food("mcd-sauce-hutong", "胡同鷄塊沾醬", "sauce", 34, 0.4, 0.8, 6.2, 4.3, 242, "verified"),
   food("mcd-sauce-sweet-sour", "糖醋醬", "sauce", 50, 0, 0, 11, 10, 150, "reference"),
@@ -512,10 +504,12 @@ function renderMcdSauces() {
 function renderOptions(options, selector) {
   const option = item => `<option value="${item.id}" ${item.id === selector.itemId ? "selected" : ""}>${item.name} · ${format(item.kcal)} kcal</option>`;
   if (selector.category !== "extra") return options.map(option).join("");
-  const savory = options.filter(item => item.category === "side" || item.category === "main");
+  const mains = options.filter(item => item.category === "main");
+  const sides = options.filter(item => item.category === "side");
   const treats = options.filter(item => item.category === "extra");
   return `
-    ${savory.length ? `<optgroup label="炸物、鹹食與副餐">${savory.map(option).join("")}</optgroup>` : ""}
+    ${mains.length ? `<optgroup label="第二份主餐">${mains.map(option).join("")}</optgroup>` : ""}
+    ${sides.length ? `<optgroup label="炸物、鹹食與副餐">${sides.map(option).join("")}</optgroup>` : ""}
     ${treats.length ? `<optgroup label="甜點與其他加點">${treats.map(option).join("")}</optgroup>` : ""}
   `;
 }
@@ -523,22 +517,26 @@ function renderOptions(options, selector) {
 function getCategoryOptions(brandKey, category) {
   const items = brands[brandKey].items;
   if (category !== "extra") return items.filter(item => item.category === category);
-  const eligibleMainIds = new Set(addOnMainIds[brandKey] || []);
   return items.filter(item =>
     item.category === "extra" ||
     item.category === "side" ||
-    eligibleMainIds.has(item.id)
+    item.category === "main"
   );
 }
 
 function renderSubwayBuilder() {
   const subwayItems = brands.subway.items;
-  const selectField = (label, key, items, placeholder = "請選擇") => `
+  const selectedSize = subwayBuilder.sizes.find(item => item.id === subwayState.size) || subwayBuilder.sizes[0];
+  const sizeMultiplier = selectedSize.multiplier;
+  const selectField = (label, key, items, placeholder = "請選擇", scaleWithSize = false) => `
     <div class="custom-field">
-      <label for="sub-${key}">${label}</label>
+      <label for="sub-${key}">${label}${scaleWithSize ? `（${selectedSize.name}份量）` : ""}</label>
       <select id="sub-${key}" data-subway-key="${key}">
         ${placeholder ? `<option value="">${placeholder}</option>` : ""}
-        ${items.map(item => `<option value="${item.id}" ${subwayState[key] === item.id ? "selected" : ""}>${item.name}${item.kcal ? ` · ${format(item.kcal)} kcal` : ""}</option>`).join("")}
+        ${items.map(item => {
+          const displayedKcal = item.kcal * (scaleWithSize ? sizeMultiplier : 1);
+          return `<option value="${item.id}" ${subwayState[key] === item.id ? "selected" : ""}>${item.name}${displayedKcal ? ` · ${format(displayedKcal)} kcal` : ""}</option>`;
+        }).join("")}
       </select>
     </div>
   `;
@@ -554,7 +552,7 @@ function renderSubwayBuilder() {
   const sauceOptions = subwayBuilder.sauces.filter(item => item.id !== "sauce-none").map(item => `
     <label class="check-chip sauce-chip">
       <input type="checkbox" data-subway-group="sauces" value="${item.id}" ${subwayState.sauces.includes(item.id) ? "checked" : ""}>
-      <span>${item.name}<small>${format(item.kcal)} kcal</small></span>
+      <span>${item.name}<small>${format(item.kcal * sizeMultiplier)} kcal</small></span>
     </label>
   `).join("");
 
@@ -568,16 +566,16 @@ function renderSubwayBuilder() {
         <label>尺寸</label>
         <div class="choice-pills">${sizeOptions}</div>
       </div>
-      ${selectField("麵包", "bread", subwayBuilder.breads, "")}
-      ${selectField("主料", "protein", subwayBuilder.proteins, "選擇肉類或蔬食主料")}
-      ${selectField("起司", "cheese", subwayBuilder.cheeses, "")}
-      ${selectField("額外加料", "subextra", subwayBuilder.extras, "")}
+      ${selectField("麵包", "bread", subwayBuilder.breads, "", true)}
+      ${selectField("主料", "protein", subwayBuilder.proteins, "選擇肉類或蔬食主料", true)}
+      ${selectField("起司", "cheese", subwayBuilder.cheeses, "", true)}
+      ${selectField("額外加料", "subextra", subwayBuilder.extras, "", true)}
       <div class="custom-field full">
         <div class="field-heading"><label>蔬菜</label><button type="button" class="mini-button" data-select-all="vegetables">全部都要</button></div>
         <div class="chip-grid">${vegetableOptions}</div>
       </div>
       <div class="custom-field full">
-        <div class="field-heading"><label>醬料 <small>可複選</small></label><button type="button" class="mini-button" data-clear-group="sauces">不加醬</button></div>
+        <div class="field-heading"><label>醬料（${selectedSize.name}份量） <small>可複選</small></label><button type="button" class="mini-button" data-clear-group="sauces">不加醬</button></div>
         <div class="chip-grid">${sauceOptions}</div>
       </div>
     </div>
