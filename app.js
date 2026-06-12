@@ -232,23 +232,38 @@ const brands = {
     name: "SUBWAY",
     en: "Build your sub",
     items: [
-      food("sub-cookie-choc", "巧克力碎片餅乾", "side", 210, 2, 10, 30, 18, 130),
-      food("sub-cookie-double", "雙重巧克力餅乾", "side", 210, 2, 10, 30, 18, 120),
-      food("sub-cookie-oat", "燕麥葡萄乾餅乾", "side", 200, 3, 8, 30, 16, 130),
-      food("sub-chips", "洋芋片（原味）", "side", 230, 3, 15, 23, 0, 170),
-      food("sub-soup", "每日例湯", "side", 170, 5, 7, 21, 5, 730),
-      food("sub-coke-s", "可口可樂（小）", "drink", 150, 0, 0, 38, 38, 14, "database"),
-      food("sub-coke", "可口可樂（中）", "drink", 210, 0, 0, 53, 53, 20),
-      food("sub-coke-l", "可口可樂（大）", "drink", 290, 0, 0, 74, 74, 30, "database"),
-      food("sub-zero-s", "可口可樂 Zero（小）", "drink", 0, 0, 0, 0, 0, 29, "database"),
-      food("sub-zero", "可口可樂 Zero（中）", "drink", 0, 0, 0, 0, 0, 40),
-      food("sub-zero-l", "可口可樂 Zero（大）", "drink", 0, 0, 0, 0, 0, 58, "database"),
-      food("sub-sprite-s", "雪碧（小）", "drink", 136, 0, 0, 35, 35, 36, "database"),
-      food("sub-sprite", "雪碧（中）", "drink", 190, 0, 0, 49, 49, 50, "database"),
-      food("sub-sprite-l", "雪碧（大）", "drink", 262, 0, 0, 68, 68, 69, "database"),
-      food("sub-tea", "無糖茶", "drink", 0, 0, 0, 0, 0, 10, "database"),
-      food("sub-water", "瓶裝水", "drink", 0, 0, 0, 0, 0, 10, "database"),
-      food("sub-extra-cookie", "再加一片餅乾", "extra", 210, 2, 10, 30, 18, 130),
+      food("sub-wrap-chicken", "嫩雞沙拉捲餅（固定配料）", "side", 398, 26, 17.8, 34, 3, 820, "reference"),
+      food("sub-wrap-taco", "辣牛沙拉捲餅（固定配料）", "side", 394, 18, 19.7, 37, 4, 880, "reference"),
+      food("sub-wrap-falafel", "鷹嘴豆泥捲餅（固定配料）", "side", 398, 12, 23.8, 35, 4, 760, "reference"),
+      food("sub-wrap-blt", "美式 B.L.T. 捲餅（固定配料）", "side", 534, 15, 31.4, 46, 6, 1080, "reference"),
+      food("sub-hash-brown", "薯餅", "side", 115, 1.4, 6.7, 12, 0.4, 230, "reference"),
+      food("sub-falafel-side", "鷹嘴豆泥餅（3顆）", "side", 175, 6, 7.6, 19, 4, 420, "reference"),
+      food("sub-mini-salad", "迷你沙拉", "side", 13, 1, 0.1, 2.8, 1.8, 15, "reference"),
+      food("sub-soup", "蘑菇濃湯", "side", 152, 3.2, 9.8, 12.3, 5.3, 700, "reference"),
+      food("sub-chips", "薯片", "side", 230, 3, 15, 23, 0, 170),
+      food("sub-cookie-macadamia", "白巧克力夏威夷豆餅乾", "side", 217, 2, 10.8, 28, 18, 130, "reference"),
+      food("sub-cookie-choc", "巧克力豆餅乾", "side", 220, 2, 10.4, 30, 18, 130, "reference"),
+      food("sub-cookie-double", "濃巧克力餅乾", "side", 200, 2, 8.9, 28, 19, 120, "reference"),
+      food("sub-cookie-oat", "葡萄燕麥餅乾", "side", 187, 2, 7.6, 28, 11, 130, "reference"),
+      food("sub-coke-s", "可口可樂（小杯）", "drink", 150, 0, 0, 38, 38, 14, "database"),
+      food("sub-coke", "可口可樂（大杯）", "drink", 290, 0, 0, 74, 74, 30, "database"),
+      food("sub-zero-s", "可口可樂 Zero（小杯）", "drink", 0, 0, 0, 0, 0, 29, "database"),
+      food("sub-zero", "可口可樂 Zero（大杯）", "drink", 0, 0, 0, 0, 0, 58, "database"),
+      food("sub-sprite-s", "雪碧（小杯）", "drink", 136, 0, 0, 35, 35, 36, "database"),
+      food("sub-sprite", "雪碧（大杯）", "drink", 262, 0, 0, 68, 68, 69, "database"),
+      food("sub-green-tea", "原萃日式綠茶", "drink", 0, 0, 0, 0, 0, 10, "database"),
+      food("sub-schweppes", "舒味思原味", "drink", 132, 0, 0, 33, 33, 25, "database"),
+      food("sub-apple-juice", "樹頂 100% 蘋果汁", "drink", 120, 0, 0, 29, 26, 5, "database"),
+      food("sub-coffee", "美式咖啡", "drink", 5, 0.3, 0, 1, 0, 10, "database"),
+      food("sub-cappuccino", "卡布奇諾", "drink", 110, 6, 5, 10, 8, 80, "database"),
+      food("sub-latte", "拿鐵", "drink", 130, 7, 7, 10, 9, 90, "database"),
+      food("sub-milo", "美祿", "drink", 170, 4, 4, 30, 25, 100, "database"),
+      food("sub-thai-tea", "泰式奶茶", "drink", 210, 3, 5, 39, 35, 75, "database"),
+      food("sub-matcha", "抹茶拿鐵", "drink", 190, 6, 6, 29, 25, 85, "database"),
+      food("sub-black-tea-iced", "無糖紅茶（冰）", "drink", 0, 0, 0, 0, 0, 5, "database"),
+      food("sub-black-tea-hot", "無糖紅茶（熱）", "drink", 0, 0, 0, 0, 0, 5, "database"),
+      food("sub-water", "水森活／鹼性離子水", "drink", 0, 0, 0, 0, 0, 10, "database"),
+      food("sub-extra-cookie", "再加一片餅乾", "extra", 220, 2, 10.4, 30, 18, 130, "reference"),
       food("sub-extra-chips", "再加一包洋芋片", "extra", 230, 3, 15, 23, 0, 170)
     ]
   },
@@ -324,62 +339,89 @@ const brands = {
 
 const subwayBuilder = {
   sizes: [
-    { id: "six", name: "6 吋", multiplier: 1 },
-    { id: "footlong", name: "12 吋", multiplier: 2 }
+    { id: "six", name: "6 吋潛艇堡", multiplier: 1, type: "sandwich" },
+    { id: "footlong", name: "12 吋潛艇堡", multiplier: 2, type: "sandwich" },
+    { id: "salad", name: "精選沙拉", multiplier: 1, type: "salad" }
   ],
   breads: [
-    food("bread-italian", "義式白麵包", "bread", 200, 7, 2, 38, 3, 350),
-    food("bread-wheat", "全麥麵包", "bread", 210, 8, 2.5, 40, 4, 360),
-    food("bread-honey-oat", "蜂蜜燕麥麵包", "bread", 230, 8, 3, 43, 6, 370),
-    food("bread-parmesan", "帕瑪森麵包", "bread", 220, 8, 4, 39, 3, 400),
-    food("bread-flatbread", "扁麵包", "bread", 220, 7, 4.5, 39, 3, 330)
+    food("bread-white", "白麵包", "bread", 195, 7, 2.5, 35, 3, 350, "reference"),
+    food("bread-wheat", "小麥麵包", "bread", 195, 8, 2.1, 35, 3, 360, "reference"),
+    food("bread-honey-oat", "蜂蜜燕麥麵包", "bread", 210, 8, 2.3, 38, 4, 370, "reference"),
+    food("bread-parmesan", "巴馬乾酪麵包", "bread", 206, 8, 2.7, 37, 3, 400, "reference"),
+    food("bread-flatbread", "火焰烤餅", "bread", 258, 9.3, 4.8, 44, 0.1, 430, "reference")
   ],
   proteins: [
-    food("protein-turkey", "火雞胸肉", "protein", 60, 12, 1, 2, 1, 420),
-    food("protein-ham", "火腿", "protein", 70, 11, 2, 2, 1, 460),
-    food("protein-roast", "香烤雞肉", "protein", 100, 18, 2.5, 3, 1, 330),
-    food("protein-teriyaki", "照燒雞肉", "protein", 150, 18, 3, 14, 11, 620),
-    food("protein-tuna", "鮪魚", "protein", 280, 13, 24, 2, 1, 480),
-    food("protein-steak", "嫩切牛肉", "protein", 160, 19, 8, 4, 2, 560),
-    food("protein-bmt", "義大利經典", "protein", 180, 14, 13, 3, 1, 780),
-    food("protein-meatball", "義式肉丸", "protein", 260, 15, 17, 12, 7, 740),
-    food("protein-veggie", "蔬菜總匯", "protein", 20, 1, 0, 4, 2, 30)
+    food("protein-sliced-chicken", "嫩切雞肉", "protein", 50, 10, 0.6, 1, 0, 420, "reference"),
+    food("protein-teriyaki", "照燒雞肉", "protein", 112, 17, 1.6, 7, 6, 620, "reference"),
+    food("protein-chicken-strips", "鮮嫩雞柳", "protein", 74, 15, 1.4, 0, 0, 330, "reference"),
+    food("protein-roast", "香烤雞肉", "protein", 81, 13, 2.3, 2, 2, 350, "reference"),
+    food("protein-ham", "火腿", "protein", 67, 8, 1.7, 4, 1, 460, "reference"),
+    food("protein-meatball", "義大利牛肉丸", "protein", 133, 10, 6.1, 8, 3, 740, "reference"),
+    food("protein-roast-beef", "燒烤牛肉", "protein", 96, 11, 1.4, 1, 1, 480, "reference"),
+    food("protein-taco", "墨西哥辣牛", "protein", 70, 7, 3.2, 3, 1, 560, "reference"),
+    food("protein-bmt", "義大利經典", "protein", 159, 12, 11, 3, 1, 780, "reference"),
+    food("protein-club", "百味俱樂部", "protein", 75, 10, 1.5, 2, 1, 590, "reference"),
+    food("protein-melt", "哈燒起司總匯", "protein", 71, 8, 2.9, 3, 1, 610, "reference"),
+    food("protein-tuna", "鮪魚", "protein", 257, 12, 23.5, 0, 0, 480, "reference"),
+    food("protein-egg-mayo", "蛋沙拉", "protein", 171, 6.5, 15.1, 2.3, 1.3, 360, "reference"),
+    food("protein-diced-beef", "厚切嫩牛", "protein", 116, 17, 4.8, 1, 1, 560, "reference"),
+    food("protein-falafel", "鷹嘴豆泥餅", "protein", 175, 6, 7.6, 19, 4, 420, "reference"),
+    food("protein-veggie", "素食蔬菜", "protein", 0, 0, 0, 0, 0, 0, "reference"),
+    food("protein-mala-beef", "辣豆瓣嫩牛", "protein", 157, 18, 7.2, 5, 0.8, 690, "reference"),
+    food("protein-pulled-pork", "墨西哥手撕豬", "protein", 118, 9, 7.6, 3.8, 2.3, 570, "reference")
+  ],
+  saladProteins: [
+    food("salad-teriyaki", "照燒雞肉", "protein", 109, 16.3, 1.5, 8, 6, 590, "reference"),
+    food("salad-chicken-strips", "鮮嫩雞柳", "protein", 72, 14.3, 0.8, 0.8, 0.3, 320, "reference"),
+    food("salad-diced-beef", "厚切嫩牛", "protein", 75, 13.3, 1.8, 1.1, 0.5, 540, "reference"),
+    food("salad-taco", "墨西哥辣牛", "protein", 96, 11.3, 4.8, 1.7, 1.1, 540, "reference"),
+    food("salad-ham", "火腿", "protein", 57, 8.3, 1.7, 1.8, 0.8, 440, "reference"),
+    food("salad-tuna", "鮪魚", "protein", 250, 12.3, 22.8, 0.1, 0.1, 460, "reference"),
+    food("salad-egg-mayo", "蛋沙拉", "protein", 171, 6.3, 14.8, 2.3, 1.3, 350, "reference"),
+    food("salad-falafel", "鷹嘴豆泥餅", "protein", 163, 6.3, 5.8, 18, 3.8, 410, "reference"),
+    food("salad-veggie", "素食蔬菜", "protein", 0, 0, 0, 0, 0, 0, "reference")
   ],
   cheeses: [
     food("cheese-none", "不加起司", "cheese", 0, 0, 0, 0, 0, 0),
-    food("cheese-american", "美式起司", "cheese", 40, 2, 3, 1, 0, 160),
-    food("cheese-shredded", "切達起司絲", "cheese", 50, 3, 4, 1, 0, 100),
-    food("cheese-mozzarella", "莫札瑞拉起司", "cheese", 45, 3, 3.5, 1, 0, 120)
+    food("cheese-english", "英式切片起司", "cheese", 20, 1, 1.7, 0, 0, 160, "reference"),
+    food("cheese-shredded", "切絲巧達起司", "cheese", 55, 3.3, 4.6, 0.2, 0.1, 100, "reference")
   ],
   vegetables: [
     food("veg-lettuce", "生菜", "vegetable", 3, 0.2, 0, 0.5, 0.2, 3),
     food("veg-tomato", "番茄", "vegetable", 5, 0.2, 0, 1, 0.7, 2),
-    food("veg-cucumber", "小黃瓜", "vegetable", 2, 0.1, 0, 0.4, 0.2, 1),
+    food("veg-cucumber", "大黃瓜", "vegetable", 2, 0.1, 0, 1, 0, 1, "reference"),
     food("veg-onion", "洋蔥", "vegetable", 3, 0.1, 0, 0.7, 0.3, 1),
     food("veg-pepper", "青椒", "vegetable", 2, 0.1, 0, 0.5, 0.2, 1),
-    food("veg-pickle", "酸黃瓜", "vegetable", 3, 0.1, 0, 0.6, 0.3, 110),
-    food("veg-olive", "黑橄欖", "vegetable", 5, 0, 0.5, 0.2, 0, 115),
-    food("veg-jalapeno", "墨西哥辣椒", "vegetable", 2, 0.1, 0, 0.4, 0.2, 70)
+    food("veg-pickle", "醃黃瓜", "vegetable", 1, 0, 0, 0.2, 0, 110, "reference"),
+    food("veg-olive", "黑橄欖", "vegetable", 4, 0, 0.3, 0.2, 0, 115, "reference"),
+    food("veg-jalapeno", "醃辣椒", "vegetable", 2, 0, 0, 0.2, 0, 70, "reference")
   ],
   sauces: [
     food("sauce-none", "不加醬", "sauce", 0, 0, 0, 0, 0, 0),
-    food("sauce-mustard", "黃芥末醬", "sauce", 10, 0.5, 0.5, 1, 0, 170),
-    food("sauce-sweet-onion", "甜蔥醬", "sauce", 40, 0, 0, 10, 8, 120),
-    food("sauce-honey-mustard", "蜂蜜芥末醬", "sauce", 45, 0, 1, 9, 8, 130),
-    food("sauce-bbq", "煙燻 BBQ 醬", "sauce", 35, 0, 0, 9, 7, 240),
-    food("sauce-chipotle", "西南香辣醬", "sauce", 100, 0, 10, 2, 1, 220),
-    food("sauce-mayo", "美乃滋", "sauce", 110, 0, 12, 1, 0, 80),
-    food("sauce-ranch", "田園醬", "sauce", 110, 0, 11, 2, 1, 210),
-    food("sauce-oil", "橄欖油", "sauce", 45, 0, 5, 0, 0, 0),
-    food("sauce-vinegar", "紅酒醋", "sauce", 0, 0, 0, 0, 0, 0)
+    food("sauce-chipotle", "墨西哥西南醬", "sauce", 66, 0, 6.7, 1, 1, 220, "reference"),
+    food("sauce-mustard", "黃芥末", "sauce", 9, 1, 0.6, 1, 0, 170, "reference"),
+    food("sauce-marinara", "獨家秘方義大利番茄醬", "sauce", 10, 0, 0.2, 2, 1, 160, "reference"),
+    food("sauce-sweet-onion", "甜蔥醬", "sauce", 33, 0, 0.1, 8, 7, 120, "reference"),
+    food("sauce-honey-mustard", "蜂蜜芥末醬", "sauce", 21, 0, 0.1, 5, 4, 130, "reference"),
+    food("sauce-mayo", "美乃滋", "sauce", 100, 0, 11, 0, 0, 80, "reference"),
+    food("sauce-oil", "橄欖油", "sauce", 44, 0, 4.9, 0, 0, 0, "reference"),
+    food("sauce-vinegar", "紅酒醋", "sauce", 0.3, 0, 0, 0.1, 0, 0, "reference"),
+    food("sauce-italian", "義大利油醋醬", "sauce", 14.8, 0, 0, 3.6, 3.3, 180, "reference"),
+    food("sauce-thousand", "千島醬", "sauce", 36.7, 0.2, 2.7, 3, 2.4, 170, "reference"),
+    food("sauce-ranch", "鄉村醬", "sauce", 74, 0.1, 6.5, 3.7, 2.4, 210, "reference"),
+    food("sauce-jalapeno-cheese", "墨西哥辣椒起司醬", "sauce", 37, 0, 3.1, 2, 1.1, 190, "reference")
   ],
   extras: [
     food("subextra-none", "不加購", "subextra", 0, 0, 0, 0, 0, 0),
-    food("subextra-bacon", "加培根", "subextra", 80, 6, 6, 1, 0, 250),
-    food("subextra-avocado", "加酪梨", "subextra", 70, 1, 6, 4, 0.5, 100),
-    food("subextra-protein", "雙倍肉量", "subextra", 100, 18, 4, 3, 1, 430),
-    food("subextra-cheese", "雙倍起司", "subextra", 40, 2, 3, 1, 0, 160)
-  ]
+    food("subextra-bacon", "加培根（1條）", "subextra", 24, 2, 1.8, 0, 0, 250, "reference"),
+    food("subextra-avocado", "加酪梨泥（1球）", "subextra", 75, 1, 7, 2, 0, 100, "reference"),
+    food("subextra-egg", "加嫩煎蛋", "subextra", 41, 5, 2.1, 1, 0, 100, "reference"),
+    food("subextra-egg-mayo", "加蛋沙拉（1球）", "subextra", 86, 3.3, 7.5, 1.2, 0.7, 180, "reference"),
+    food("subextra-falafel", "加鷹嘴豆泥餅（1顆）", "subextra", 58, 2, 2.5, 6, 1, 140, "reference"),
+    food("subextra-protein", "雙份肉料", "subextra", 0, 0, 0, 0, 0, 0, "reference"),
+    food("subextra-cheese", "雙份目前所選起司", "subextra", 0, 0, 0, 0, 0, 0, "reference")
+  ],
+  saladBase: food("salad-base", "沙拉基底", "base", 44, 3.7, 3.1, 1.7, 2.7, 30, "reference")
 };
 
 const categoryLabels = {
@@ -425,7 +467,7 @@ function defaultSubwayState() {
     size: "six",
     bread: "bread-wheat",
     protein: "",
-    cheese: "cheese-none",
+    cheese: "cheese-english",
     vegetables: subwayBuilder.vegetables.map(item => item.id),
     sauces: [],
     subextra: "subextra-none",
@@ -528,13 +570,26 @@ function renderSubwayBuilder() {
   const subwayItems = brands.subway.items;
   const selectedSize = subwayBuilder.sizes.find(item => item.id === subwayState.size) || subwayBuilder.sizes[0];
   const sizeMultiplier = selectedSize.multiplier;
-  const selectField = (label, key, items, placeholder = "請選擇", scaleWithSize = false) => `
+  const isSalad = selectedSize.type === "salad";
+  const proteinItems = isSalad ? subwayBuilder.saladProteins : subwayBuilder.proteins;
+  const saladCalories = {
+    "salad-teriyaki": 195,
+    "salad-chicken-strips": 158,
+    "salad-diced-beef": 161,
+    "salad-taco": 182,
+    "salad-ham": 143,
+    "salad-tuna": 336,
+    "salad-egg-mayo": 257,
+    "salad-falafel": 249,
+    "salad-veggie": 86
+  };
+  const selectField = (label, key, items, placeholder = "請選擇", scaleWithSize = false, displayKcal = null) => `
     <div class="custom-field">
       <label for="sub-${key}">${label}${scaleWithSize ? `（${selectedSize.name}份量）` : ""}</label>
       <select id="sub-${key}" data-subway-key="${key}">
         ${placeholder ? `<option value="">${placeholder}</option>` : ""}
         ${items.map(item => {
-          const displayedKcal = item.kcal * (scaleWithSize ? sizeMultiplier : 1);
+          const displayedKcal = displayKcal ? displayKcal(item) : item.kcal * (scaleWithSize ? sizeMultiplier : 1);
           return `<option value="${item.id}" ${subwayState[key] === item.id ? "selected" : ""}>${item.name}${displayedKcal ? ` · ${format(displayedKcal)} kcal` : ""}</option>`;
         }).join("")}
       </select>
@@ -558,18 +613,29 @@ function renderSubwayBuilder() {
 
   selectionList.innerHTML = `
     <div class="subway-intro">
-      <div><span class="subway-step">SUB 01</span><h3>先做你的潛艇堡</h3></div>
-      <p>營養值會依尺寸、麵包、主料、起司、蔬菜與醬料逐項加總。</p>
+      <div><span class="subway-step">SUB 01</span><h3>${isSalad ? "先做你的精選沙拉" : "先做你的潛艇堡"}</h3></div>
+      <p>${isSalad ? "沙拉可選主料、起司、蔬菜與醬料；官方標準沙拉含英式切片起司。" : "營養值會依尺寸、麵包、主料、起司、蔬菜與醬料逐項加總。"}</p>
     </div>
     <div class="subway-builder">
       <div class="custom-field full">
-        <label>尺寸</label>
+        <label>餐點形式</label>
         <div class="choice-pills">${sizeOptions}</div>
       </div>
-      ${selectField("麵包", "bread", subwayBuilder.breads, "", true)}
-      ${selectField("主料", "protein", subwayBuilder.proteins, "選擇肉類或蔬食主料", true)}
+      ${isSalad ? "" : selectField("麵包", "bread", subwayBuilder.breads, "", true)}
+      ${selectField(
+        isSalad ? "沙拉主料" : "主料",
+        "protein",
+        proteinItems,
+        "選擇肉類或蔬食主料",
+        !isSalad,
+        isSalad ? item => saladCalories[item.id] : null
+      )}
       ${selectField("起司", "cheese", subwayBuilder.cheeses, "", true)}
-      ${selectField("額外加料", "subextra", subwayBuilder.extras, "", true)}
+      ${selectField("額外加料", "subextra", subwayBuilder.extras, "", true, item => {
+        if (item.id === "subextra-protein") return proteinItems.find(protein => protein.id === subwayState.protein)?.kcal * sizeMultiplier || 0;
+        if (item.id === "subextra-cheese") return subwayBuilder.cheeses.find(cheese => cheese.id === subwayState.cheese)?.kcal * sizeMultiplier || 0;
+        return item.kcal * sizeMultiplier;
+      })}
       <div class="custom-field full">
         <div class="field-heading"><label>蔬菜</label><button type="button" class="mini-button" data-select-all="vegetables">全部都要</button></div>
         <div class="chip-grid">${vegetableOptions}</div>
@@ -581,6 +647,7 @@ function renderSubwayBuilder() {
     </div>
     <div class="subway-intro second">
       <div><span class="subway-step">SUB 02</span><h3>再搭配套餐</h3></div>
+      <p>菠菜捲餅為官網固定配方，不能在上方客製；薯餅、鷹嘴豆泥餅、湯品與餅乾可直接選取。</p>
     </div>
     <div class="subway-meal-grid">
       ${selectField("副餐", "side", subwayItems.filter(item => item.category === "side"))}
@@ -618,29 +685,42 @@ function selectedMcdSauceRows() {
 function selectedSubwayRows() {
   const rows = [];
   if (subwayState.protein) {
-    const multiplier = subwayBuilder.sizes.find(item => item.id === subwayState.size)?.multiplier || 1;
-    const bread = findSubwayItem("breads", subwayState.bread);
-    const protein = findSubwayItem("proteins", subwayState.protein);
+    const selectedSize = subwayBuilder.sizes.find(item => item.id === subwayState.size) || subwayBuilder.sizes[0];
+    const multiplier = selectedSize.multiplier;
+    const isSalad = selectedSize.type === "salad";
+    const bread = isSalad ? null : findSubwayItem("breads", subwayState.bread);
+    const protein = findSubwayItem(isSalad ? "saladProteins" : "proteins", subwayState.protein);
     const cheese = findSubwayItem("cheeses", subwayState.cheese);
     const subextra = findSubwayItem("extras", subwayState.subextra);
     const vegetables = subwayBuilder.vegetables.filter(item => subwayState.vegetables.includes(item.id));
     const sauces = subwayBuilder.sauces.filter(item => subwayState.sauces.includes(item.id));
-    const components = [bread, protein, cheese, subextra, ...vegetables, ...sauces].filter(Boolean);
-    const sandwich = components.reduce((sum, item) => addNutrition(sum, item, multiplier), emptyTotals());
+    const dynamicExtraIds = ["subextra-protein", "subextra-cheese"];
+    const standardExtra = dynamicExtraIds.includes(subextra?.id) ? null : subextra;
+    const components = [
+      isSalad ? subwayBuilder.saladBase : bread,
+      protein,
+      cheese,
+      standardExtra,
+      ...vegetables,
+      ...sauces
+    ].filter(Boolean);
+    if (subextra?.id === "subextra-protein") components.push(protein);
+    if (subextra?.id === "subextra-cheese" && cheese?.kcal) components.push(cheese);
+    const meal = components.reduce((sum, item) => addNutrition(sum, item, multiplier), emptyTotals());
     const customText = [
-      subwayBuilder.sizes.find(item => item.id === subwayState.size)?.name,
+      selectedSize.name,
       bread?.name,
       protein?.name,
       cheese?.kcal ? cheese.name : null,
       vegetables.length ? `${vegetables.length} 種蔬菜` : "不加蔬菜",
       sauces.length ? sauces.map(item => item.name).join("、") : "不加醬",
-      subextra?.kcal ? subextra.name : null
+      subextra?.id !== "subextra-none" ? subextra?.name : null
     ].filter(Boolean).join(" · ");
     rows.push({
       id: "custom-sub",
-      name: `${protein.name}潛艇堡`,
+      name: `${protein.name}${isSalad ? "精選沙拉" : bread?.id === "bread-flatbread" ? "火焰烤餅" : "潛艇堡"}`,
       category: "main",
-      ...sandwich,
+      ...meal,
       source: "reference",
       detail: customText
     });
@@ -795,7 +875,13 @@ selectionList.addEventListener("click", event => {
   }
   const size = event.target.closest("[data-subway-size]");
   if (size) {
+    const oldType = subwayBuilder.sizes.find(item => item.id === subwayState.size)?.type;
+    const newType = subwayBuilder.sizes.find(item => item.id === size.dataset.subwaySize)?.type;
     subwayState.size = size.dataset.subwaySize;
+    if (oldType !== newType) {
+      subwayState.protein = "";
+      if (newType === "salad" && subwayState.cheese === "cheese-none") subwayState.cheese = "cheese-english";
+    }
     renderSelectors();
     calculate();
     return;
