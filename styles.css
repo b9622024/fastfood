@@ -270,6 +270,19 @@ button { color: inherit; }
   font-size: 15px;
   font-weight: 800;
 }
+.breakfast-search input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: 0;
+  color: var(--ink);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 700;
+}
+.breakfast-search input:focus { border-color: var(--green); }
 .serving-field input:focus { border-color: var(--green); }
 .serving-presets {
   display: flex;
@@ -304,6 +317,41 @@ button { color: inherit; }
   line-height: 1.7;
 }
 .serving-hint { margin-top: -8px; color: #4d675d; }
+.modifier-panel {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+.modifier-panel[hidden] { display: none; }
+.modifier-panel label {
+  margin-bottom: 0;
+}
+.modifier-panel label small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.modifier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.modifier-chip { cursor: pointer; }
+.modifier-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.modifier-chip span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #53665e;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 800;
+}
+.modifier-chip input:checked + span { color: var(--ink); border-color: #7ca091; background: #dff0e7; }
+.modifier-chip small { color: var(--muted); font-size: 9px; font-weight: 600; }
 .meal-cart {
   display: grid;
   gap: 10px;
